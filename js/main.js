@@ -183,7 +183,7 @@
   var TECH = [
     ['Windows', 'windows', '#0078D6'], ['Linux', 'linux', '#E5B800'], ['Ubuntu', 'ubuntu', '#E95420'],
     ['Debian', 'debian', '#D70A53'], ['macOS', 'apple', 'var(--ink)'], ['Proxmox', 'proxmox', '#E57000'],
-    ['VirtualBox', 'virtualbox', '#3B6FB6'], ['Docker', 'docker', '#2496ED'], ['Active Directory', 'ad', '#0078D6'],
+    ['VirtualBox', 'virtualbox', '#3B6FB6'], ['Docker', 'docker', '#2496ED'], ['Ansible', 'ansible', '#EE0000'], ['Active Directory', 'ad', '#0078D6'],
     ['Cisco', 'cisco', '#1BA0D7'], ['DNS', 'dns', '#2E9E4F'], ['DHCP', 'dhcp', '#14A38F'],
     ['Apache', 'apache', '#D22128'], ['Nginx', 'nginx', '#009639'], ['Samba', 'samba', '#2F7BD6'],
     ['VPN', 'vpn', '#7C5CE0'], ['Firewalls', 'firewall', '#E03A3A'], ['Kali Linux', 'kalilinux', '#557C94'],
