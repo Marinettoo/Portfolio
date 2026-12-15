@@ -441,3 +441,5 @@ a.cert-badge { text-decoration: none; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .mdup { display: none !important; }
 }
+
+.hero-cv { margin-top: 28px; }

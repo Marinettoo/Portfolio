@@ -65,7 +65,8 @@
     c1Text: 'C1 certificate of the Common European Framework of Reference for Languages.',
     c1Link: 'View certificate',
     c1Entity: 'Anglia Examinations',
-    cvButton: 'View CV'
+    cvButton: 'View CV',
+    cvDownload: 'Download CV'
   };
   var UI = {
     es: { themeToDark: 'Cambiar a modo oscuro', themeToLight: 'Cambiar a modo claro', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú',
