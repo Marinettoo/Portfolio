@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuela Infantil Los Pollitos</title>
+<meta name="description" content="Centro público de Educación Infantil (3 a 6 años) en Churriana de la Vega, Granada.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  /* Dirección: cielo de patio de colegio. Portada con arcoíris que se dibuja y título tipo pegatina;
+     cada apartado tiene su color, un tinte de fondo y un borde de nube; tarjetas con relieve que rebotan. */
+  :root {
+    --ink: #17235e;
+    --muted: #46517f;
+    --paper: #ffffff;
+    --sky: #eaf6ff;
+    --line: #cfe3f5;
+    --sun: #ffd21f;
+    --c-blue: #1565c0;
+    --c-pink: #d81b60;
+    --c-green: #2e7d32;
+    --c-orange: #e65100;
+    --c-purple: #7b1fa2;
+    --c-red: #c62828;
+    --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --out: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--c-blue); }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  p { margin: 0 0 1rem; max-width: 68ch; }
+  p:last-child { margin-bottom: 0; }
+  :focus-visible { outline: 3px solid var(--c-blue); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 30; }
+  .skip:focus { left: 8px; }
+
+  /* Cabecera con barra de progreso arcoíris */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 3px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 8px; }
+  .progress { position: absolute; left: 0; bottom: -3px; width: 100%; height: 5px; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #e53935, #fb8c00, var(--sun), #43a047, #1e88e5); border-radius: 0 5px 5px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; transition: transform 0.4s var(--spring); }
+  .brand:hover img { transform: rotate(-12deg) scale(1.12); }
+  .menu { display: flex; gap: 4px; overflow-x: auto; margin-left: auto; padding: 4px 2px; scrollbar-width: thin; }
+  .menu a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.95rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: transform 0.25s var(--spring), background 0.2s; }
+  .menu a:hover { background: var(--sky); transform: translateY(-2px) scale(1.06); }
+  .menu a.on { background: var(--ink); color: #fff; }
+  @media (max-width: 760px) {
+    .topbar .wrap { flex-direction: column; align-items: stretch; gap: 2px; }
+    .menu { margin-left: 0; }
+  }
+
+  /* Portada */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #d6edff 0%, var(--sky) 75%); }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero .hero-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding-block: 48px 40px; }
+  .eyebrow { display: inline-block; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-blue); background: #fff; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; box-shadow: 0 3px 0 var(--line); animation: rise 0.7s var(--out) backwards; }
+  .hero h1 { margin-bottom: 20px; }
+  .h1-small { display: block; font-size: clamp(1.3rem, 3.2vw, 1.9rem); font-weight: 600; margin-bottom: 4px; animation: rise 0.7s var(--out) 0.1s backwards; }
+  .sticker { display: flex; flex-wrap: wrap; column-gap: 0.28em; font-size: clamp(3.1rem, 10vw, 5.8rem); font-weight: 700; line-height: 1.02; }
+  .sticker .w { display: inline-flex; }
+  .sticker .w span { display: inline-block; color: var(--lc); -webkit-text-stroke: 0.13em var(--ink); paint-order: stroke fill; transition: transform 0.3s var(--spring); animation: drop 0.9s var(--spring) backwards; animation-delay: calc(0.25s + var(--i) * 70ms); cursor: default; }
+  .sticker .w span:hover { transform: translateY(-12px) rotate(-7deg) scale(1.1); }
+  .hero .lead { font-size: 1.25rem; color: var(--muted); max-width: 34ch; animation: rise 0.8s var(--out) 1s backwards; }
+
+  .logo-wrap { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 1; display: grid; place-items: center; }
+  .rainbow-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rainbow-arc path { fill: none; stroke-width: 15; stroke-linecap: round; stroke-dasharray: 1 2; animation: draw 1.3s var(--out) backwards; animation-delay: calc(0.35s + var(--k) * 0.14s); }
+  .logo-card { position: relative; width: 66%; background: #fff; border-radius: 34px; padding: 10px; box-shadow: 0 14px 0 rgba(23, 35, 94, 0.08), 0 20px 40px rgba(23, 35, 94, 0.18); animation: pop 0.9s var(--spring) 0.2s backwards, bob 5.5s ease-in-out 1.3s infinite; }
+  .logo-card img { width: 100%; height: auto; border-radius: 26px; }
+
+  .sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .sun { position: absolute; top: 26px; left: 3%; width: 84px; height: 84px; animation: pop 0.8s var(--spring) 0.6s backwards; }
+  .sun .rays { transform-box: fill-box; transform-origin: center; animation: spin 36s linear infinite; }
+  .cloud { position: absolute; left: 0; width: 110px; height: 34px; background: #fff; border-radius: 40px; opacity: 0.95; animation: drift var(--t) linear var(--dl) infinite; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 50px; height: 50px; left: 16px; top: -24px; }
+  .cloud::after { width: 36px; height: 36px; left: 58px; top: -15px; }
+  .cloud.c1 { top: 16%; --t: 60s; --dl: -12s; --s: 1; }
+  .cloud.c2 { top: 56%; --t: 80s; --dl: -48s; --s: 0.7; }
+  .cloud.c3 { top: 34%; --t: 100s; --dl: -70s; --s: 0.85; }
+
+  .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; padding: 0; }
+  .datos div { background: #fff; border: 2px solid var(--line); border-bottom: 7px solid var(--t); border-radius: 20px; padding: 14px 18px 12px; transition: transform 0.35s var(--spring), box-shadow 0.35s; animation: pop 0.7s var(--spring) backwards; animation-delay: calc(1.1s + var(--j) * 100ms); }
+  .datos div:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 12px 24px rgba(23, 35, 94, 0.14); }
+  .datos div:nth-child(1) { --t: var(--c-blue); --j: 0; }
+  .datos div:nth-child(2) { --t: var(--c-pink); --j: 1; }
+  .datos div:nth-child(3) { --t: var(--c-green); --j: 2; }
+  .datos div:nth-child(4) { --t: var(--c-orange); --j: 3; }
+  .datos dt { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .datos dd { margin: 2px 0 0; font-weight: 700; line-height: 1.3; }
+  @media (max-width: 860px) {
+    .hero .hero-main { grid-template-columns: 1fr; padding-block: 28px 28px; gap: 8px; }
+    .logo-wrap { order: -1; width: min(100%, 300px); }
+    .datos { grid-template-columns: 1fr 1fr; }
+    .sun { width: 56px; height: 56px; top: 14px; }
+  }
+
+  /* Apartados: color propio, tinte de fondo y borde de nube */
+  main section.apartado { --tint: color-mix(in srgb, var(--c) 9%, #fff); position: relative; background: var(--tint); padding-block: 72px 64px; scroll-margin-top: 90px; }
+  main section.apartado::before { content: ""; position: absolute; left: 0; right: 0; top: -25px; height: 26px; background-image: radial-gradient(circle at 50% 100%, var(--tint) 0 26px, transparent 27px); background-size: 52px 100%; background-repeat: repeat-x; pointer-events: none; }
+  .apartado-head { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
+  .num { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; box-shadow: 0 0 0 5px #fff, 0 8px 0 5px color-mix(in srgb, var(--c) 30%, transparent); transition: transform 0.45s var(--spring); }
+  .apartado-head:hover .num { transform: rotate(-14deg) scale(1.12); }
+  .apartado-head h2 { font-size: clamp(1.8rem, 4.8vw, 2.6rem); text-decoration: underline wavy var(--c); text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
+  .sub { margin-top: 44px; }
+  .sub > h3 { font-size: 1.6rem; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .sub > h3 .n { font-size: 0.95rem; font-weight: 600; color: #fff; background: var(--c); padding: 2px 12px; border-radius: 999px; }
+  .sub > h4 { font-size: 1.15rem; margin: 24px 0 8px; color: var(--c); }
+
+  /* Tarjetas */
+  .grid { display: grid; gap: 18px; margin-top: 18px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 860px) { .g3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .card { position: relative; overflow: hidden; background: #fff; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius: 24px; padding: 28px 22px 24px; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 35%, #fff); transition: transform 0.4s var(--spring), box-shadow 0.4s; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--c); }
+  .card::after { content: ""; position: absolute; right: -26px; top: -26px; width: 96px; height: 96px; border-radius: 50%; background: color-mix(in srgb, var(--c) 12%, #fff); }
+  .card > * { position: relative; z-index: 1; }
+  .card:hover { transform: translateY(-7px) rotate(-0.8deg); box-shadow: 0 11px 0 color-mix(in srgb, var(--c) 45%, #fff), 0 20px 30px rgba(23, 35, 94, 0.13); }
+  .grid > .card:nth-child(even):hover { transform: translateY(-7px) rotate(0.8deg); }
+  .card h4 { font-size: 1.25rem; margin-bottom: 8px; }
+  .card p { font-size: 1rem; }
+  .card ul { margin: 8px 0 0; padding-left: 1.2rem; }
+  .card li { margin-bottom: 4px; }
+  .card:has(> h4:only-child) { background: color-mix(in srgb, var(--c) 14%, #fff); text-align: center; padding: 40px 20px 32px; }
+  .card:has(> h4:only-child) h4 { margin: 0; font-size: 1.4rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 22px 0 8px; }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stat { background: color-mix(in srgb, var(--c) 12%, #fff); border: 2px solid color-mix(in srgb, var(--c) 30%, #fff); border-radius: 24px; padding: 18px 20px; transition: transform 0.4s var(--spring); }
+  .stat:hover { transform: translateY(-6px) scale(1.03); }
+  .stat b { display: block; font-family: var(--font-display); font-size: 2.3rem; line-height: 1.1; color: var(--c); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 0.95rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+  .stats .stat:nth-child(1) { --c: var(--c-blue); }
+  .stats .stat:nth-child(2) { --c: var(--c-pink); }
+  .stats .stat:nth-child(3) { --c: var(--c-green); }
+  .stats .stat:nth-child(4) { --c: var(--c-orange); }
+  .fuentes { font-size: 0.92rem; color: var(--muted); margin-top: 12px; }
+
+  .pending { border: 3px dashed var(--c); border-radius: 24px; padding: 24px 26px; background: #fff; display: flex; gap: 16px; align-items: flex-start; }
+  .pending .tag { flex: none; display: inline-flex; align-items: center; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; }
+  .pending .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-orange); margin-right: 8px; animation: pulse 1.6s ease-in-out infinite; }
+  .pending p { color: var(--muted); }
+  .pending.small { padding: 12px 16px; margin-top: 18px; border-radius: 18px; }
+  .quote { border-left: 8px solid var(--sun); background: #fff8c9; border-radius: 0 24px 24px 0; padding: 18px 24px; margin: 22px 0 0; max-width: 68ch; }
+  .year { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 600; padding: 7px 18px; border-radius: 999px; margin-bottom: 14px; box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 30%, #fff); }
+  .horario { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; color: var(--c); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+  .chip { background: #fff; border: 2px solid var(--line); border-bottom: 6px solid var(--c); border-radius: 20px; padding: 14px 20px; min-width: 190px; cursor: default; }
+  .chip:nth-child(1) { --c: var(--c-blue); }
+  .chip:nth-child(2) { --c: var(--c-green); }
+  .chip:nth-child(3) { --c: var(--c-pink); }
+  .chip:hover { animation: wiggle 0.55s ease-in-out; }
+  .chip b { font-family: var(--font-display); font-size: 1.2rem; display: block; }
+  .chip span { font-size: 0.9rem; color: var(--muted); }
+
+  .normas { display: grid; gap: 18px; }
+  .norma { background: #fff; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-left: 10px solid var(--c); border-radius: 24px; padding: 20px 24px; transition: transform 0.4s var(--spring), box-shadow 0.4s; }
+  .norma:hover { transform: translateX(8px); box-shadow: -6px 8px 0 color-mix(in srgb, var(--c) 25%, #fff); }
+  .norma .tipo { display: inline-block; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: var(--c); padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
+  .norma h4 { font-size: 1.25rem; margin-bottom: 4px; }
+  .norma .boletin { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+  .norma .desc { font-size: 0.98rem; color: var(--muted); }
+  .norma .porque { margin-top: 10px; padding-top: 10px; border-top: 2px dotted var(--line); font-weight: 700; }
+
+  footer { position: relative; background: var(--ink); color: #dfe6ff; padding-block: 40px 36px; }
+  footer::before { content: ""; position: absolute; left: 0; right: 0; top: -25px; height: 26px; background-image: radial-gradient(circle at 50% 100%, var(--ink) 0 26px, transparent 27px); background-size: 52px 100%; background-repeat: repeat-x; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+  footer img { width: 64px; height: 64px; border-radius: 16px; animation: bob 5s ease-in-out infinite; }
+  footer p { font-size: 0.95rem; max-width: 70ch; }
+
+  /* Aparición al hacer scroll: solo para lo que queda fuera de pantalla al cargar */
+  .rv { opacity: 0; transform: translateY(30px) scale(0.96); transition: opacity 0.6s var(--out), transform 0.75s var(--spring); transition-delay: var(--d, 0ms); }
+  .rv.in { opacity: 1; transform: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(16px); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-50px) rotate(-10deg) scale(0.5); } }
+  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-12px) rotate(0.8deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drift { from { transform: translateX(-200px) scale(var(--s, 1)); } to { transform: translateX(calc(100vw + 200px)) scale(var(--s, 1)); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: 0.5; } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg) translateY(-3px); } 75% { transform: rotate(3deg) translateY(-3px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="favicon.png" alt="" width="40" height="40">Los Pollitos</a>
+    <nav class="menu" aria-label="Apartados de la web">
+      <a href="#contexto">1. Contexto</a>
+      <a href="#valores">2. Valores e ideología</a>
+      <a href="#legislacion">3. Legislación</a>
+      <a href="#documentacion">4. Documentación</a>
+      <a href="#gestion">5. Gestión</a>
+      <a href="#servicios">6. Carta de servicios</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="sky" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 120 120">
+      <g class="rays" stroke="#ffc400" stroke-width="7" stroke-linecap="round">
+        <line x1="60" y1="4" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="116"/>
+        <line x1="4" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="116" y2="60"/>
+        <line x1="20" y1="20" x2="31" y2="31"/><line x1="89" y1="89" x2="100" y2="100"/>
+        <line x1="100" y1="20" x2="89" y2="31"/><line x1="31" y1="89" x2="20" y2="100"/>
+      </g>
+      <circle cx="60" cy="60" r="30" fill="#ffd21f"/>
+      <circle cx="50" cy="56" r="3.2" fill="#17235e"/><circle cx="70" cy="56" r="3.2" fill="#17235e"/>
+      <path d="M49 67 Q60 78 71 67" fill="none" stroke="#17235e" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  </div>
+  <div class="wrap hero-main">
+    <div>
+      <p class="eyebrow">Centro público de Educación Infantil · Churriana de la Vega</p>
+      <h1 aria-label="Escuela Infantil Los Pollitos">
+        <span class="h1-small" aria-hidden="true">Escuela Infantil</span>
+        <span class="sticker" aria-hidden="true">
+          <span class="w">
+            <span style="--i:0;--lc:#1e88e5">L</span><span style="--i:1;--lc:#e91e63">o</span><span style="--i:2;--lc:#43a047">s</span>
+          </span>
+          <span class="w">
+            <span style="--i:3;--lc:#ffc400">P</span><span style="--i:4;--lc:#fb8c00">o</span><span style="--i:5;--lc:#1e88e5">l</span><span style="--i:6;--lc:#8e24aa">l</span><span style="--i:7;--lc:#e91e63">i</span><span style="--i:8;--lc:#43a047">t</span><span style="--i:9;--lc:#1e88e5">o</span><span style="--i:10;--lc:#e53935">s</span>
+          </span>
+        </span>
+      </h1>
+      <p class="lead">Un lugar para cambiar la perspectiva educativa y promover el bienestar de los más pequeños.</p>
+    </div>
+    <div class="logo-wrap">
+      <svg class="rainbow-arc" viewBox="0 0 400 400" aria-hidden="true">
+        <path pathLength="1" style="--k:0" stroke="#e53935" d="M5 250 A195 195 0 0 1 395 250"/>
+        <path pathLength="1" style="--k:1" stroke="#fb8c00" d="M21 250 A179 179 0 0 1 379 250"/>
+        <path pathLength="1" style="--k:2" stroke="#ffd21f" d="M37 250 A163 163 0 0 1 363 250"/>
+        <path pathLength="1" style="--k:3" stroke="#43a047" d="M53 250 A147 147 0 0 1 347 250"/>
+        <path pathLength="1" style="--k:4" stroke="#1e88e5" d="M69 250 A131 131 0 0 1 331 250"/>
+      </svg>
+      <div class="logo-card">
+        <img src="logo.webp" width="720" height="720" alt="Logotipo de la Escuela Infantil Los Pollitos: un pollito amarillo con dos pollitos más, un arcoíris, un sol y lápices de colores">
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="datos">
+      <div><dt>Nombre del centro</dt><dd>Los Pollitos</dd></div>
+      <div><dt>Tipo de centro</dt><dd>Público · CEI, segundo ciclo de Educación Infantil</dd></div>
+      <div><dt>Edades</dt><dd>De 3 a 6 años</dd></div>
+      <div><dt>Localización</dt><dd>Churriana de la Vega (Granada)</dd></div>
+    </dl>
+  </div>
+  <div style="height:64px"></div>
+</div>
+
+<main id="contenido">
+
+<!-- 1. CONTEXTO -->
+<section class="apartado" id="contexto" style="--c: var(--c-blue)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">1</span><h2>Contexto</h2></div>
+
+    <div class="sub">
+      <h3><span class="n">1.1</span> Localización geográfica</h3>
+      <p>Churriana de la Vega es un municipio de la provincia de Granada, en Andalucía. En las últimas décadas ha pasado de ser una localidad eminentemente agraria a convertirse en un municipio moderno, residencial y dinámico, integrado en el área metropolitana de Granada, con un gran crecimiento en los últimos años.</p>
+      <div class="stats">
+        <div class="stat"><b data-to="17000">17.000</b><span>habitantes aproximadamente</span></div>
+        <div class="stat"><b data-to="11" data-suf=" %">11 %</b><span>de la población es de origen extranjero</span></div>
+        <div class="stat"><b data-to="33000" data-suf=" €">33.000 €</b><span>renta bruta media por hogar, algo por encima de la media provincial</span></div>
+        <div class="stat"><b data-to="726">726</b><span>niñas y niños de 3 a 6 años: el 4,35 % de la población</span></div>
+      </div>
+      <p class="fuentes">Fuentes: <a href="https://www.observatoriodelainfancia.es/oia/esp/descargar.aspx?id=8820&amp;tipo=documento">Observatorio de la Infancia en Andalucía</a> · <a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/sima/ficha.htm?mun=18062">Instituto de Estadística y Cartografía de Andalucía</a></p>
+
+      <h4>Entorno socioeconómico y cultural</h4>
+      <p>Históricamente su motor fue la cultura de regadío; hoy la economía se apoya en los servicios y el comercio. Muy ligada a su pasado agrícola, la gastronomía local conserva los platos tradicionales de cuchara. El perfil de la población es joven.</p>
+
+      <h4>Población que atiende</h4>
+      <p>Los Pollitos es una institución pública en la que se admiten todo tipo de colectivos. Como Churriana de la Vega cuenta con un 11 % de habitantes de origen extranjero, nuestro objetivo es que la educación sea accesible para todos los públicos. Contamos también con atención especializada, con personal bien formado, para niñas y niños con necesidades específicas de apoyo educativo.</p>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">1.2</span> Recursos materiales</h3>
+      <div class="grid g3">
+        <article class="card"><h4>Mobiliario adaptado</h4><p>Mobiliario adaptado a todas las necesidades del alumnado, desde mesas especializadas para cada niño o niña hasta un diseño que facilita la atención en clase.</p></article>
+        <article class="card"><h4>Seguridad</h4><p>Cumplimos la normativa con bordes redondeados, materiales atóxicos y estructuras estables para evitar cualquier accidente infantil. Nuestro objetivo es su seguridad y su correcto aprendizaje.</p></article>
+        <article class="card"><h4>Recursos didácticos y tecnología</h4><p>Utilizamos recursos didácticos que ayudan a aprender de manera dinámica, y nuestro equipo docente está especializado en ellos. El equipamiento tecnológico es un apoyo, no algo esencial para el aprendizaje.</p></article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">1.3</span> Recursos humanos</h3>
+      <div class="grid g2">
+        <article class="card">
+          <h4>Equipo del centro</h4>
+          <ul>
+            <li>Dirección</li>
+            <li>Educadores infantiles</li>
+            <li>Personal de apoyo especializado</li>
+            <li>Personal de limpieza</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>Ratio y aulas</h4>
+          <p>Las aulas cuentan con un ratio reducido, conforme a la normativa, y son amplias para el libre movimiento, con estancias personalizadas por rincones de aprendizaje.</p>
+        </article>
+      </div>
+      <div class="pending small"><span class="tag">En elaboración</span><p>Plantilla profesional, perfiles y ratios por profesional.</p></div>
+
+      <h4>Ambiente institucional y clima organizacional</h4>
+      <p>En Los Pollitos se pretende crear un ambiente institucional basado en el respeto, la inclusión, la cooperación y la confianza entre todos los miembros de la comunidad educativa. El centro busca que el alumnado, las familias y el personal docente se sientan seguros, escuchados y valorados. El clima será cercano, familiar y positivo, y se trabajarán valores como el respeto, la empatía, la igualdad y la solidaridad desde las primeras edades.</p>
+      <p>Entre el equipo docente se fomentará el trabajo cooperativo y la comunicación, con reuniones periódicas para organizar las actividades, compartir información sobre el alumnado y buscar soluciones ante las necesidades que surjan. También se favorecerá un ambiente laboral agradable, donde cada profesional pueda aportar sus ideas y conocimientos.</p>
+      <p>Damos importancia a la participación de las familias, con comunicación constante y facilitando su implicación en las actividades del centro. Una buena relación entre familia y escuela es fundamental para el desarrollo integral de niñas y niños. En definitiva, el objetivo de Los Pollitos es un clima organizacional en el que predominen la colaboración, el respeto y el bienestar, agradable tanto para trabajar como para aprender.</p>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">1.4</span> Espacio físico</h3>
+      <p>Las instalaciones están diseñadas para favorecer el bienestar, la seguridad y el aprendizaje del alumnado. Cada zona tiene una función determinada y permite a niñas y niños desplazarse con libertad y autonomía.</p>
+      <h4>Distribución de las instalaciones</h4>
+      <p>Aulas amplias y luminosas, organizadas en rincones de aprendizaje que permiten realizar diferentes actividades durante la jornada y adaptarse a los distintos ritmos y necesidades del alumnado.</p>
+      <div class="grid g3">
+        <article class="card" style="--c: var(--c-pink)"><h4>Rincón de lectura</h4></article>
+        <article class="card" style="--c: var(--c-orange)"><h4>Juego simbólico</h4></article>
+        <article class="card" style="--c: var(--c-green)"><h4>Expresión artística</h4></article>
+        <article class="card" style="--c: var(--c-purple)"><h4>Construcción</h4></article>
+      </div>
+      <p style="margin-top:16px">Además, el centro cuenta con aseos adaptados, zonas de descanso, comedor, patio exterior y espacios destinados a la atención individualizada.</p>
+      <h4>Accesibilidad</h4>
+      <p>Las instalaciones son accesibles para todo tipo de públicos y situaciones, para dar facilidades a todo tipo de familias.</p>
+      <h4>Adecuación a las funciones</h4>
+      <p>El mobiliario está adaptado a la edad de niñas y niños, con materiales seguros y resistentes y bordes redondeados. La distribución permite al profesorado mantener una buena supervisión.</p>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">1.5</span> Historia y trayectoria del centro en el territorio</h3>
+      <p class="year">2022 · Comienza el proyecto</p>
+      <p>Nuestra historia comenzó en la universidad. Tres amigas que no nos conocíamos de nada descubrimos que teníamos ideas en común y, al terminar la carrera, decidimos emprender juntas una nueva aventura: Los Pollitos, un lugar donde nuestro mayor objetivo es cambiar la perspectiva educativa y promover el bienestar de los más pequeños. Al principio no fue fácil, pero con el tiempo fuimos aprendiendo y mejorando.</p>
+      <p>En sus inicios el proyecto fue aprobado y pasó a ser de titularidad pública, lo que permite el acceso a cualquier tipo de familia, ofrece igualdad de oportunidades y garantiza una educación de calidad.</p>
+      <div class="quote"><p>El nombre fue una elección difícil: queríamos algo que llamase la atención y que nadie tuviera nada parecido. Años antes, en la universidad, hicimos juntas un trabajo en el que llamamos a nuestro centro infantil «Los Pollitos». Como fue lo que nos unió en un principio, decidimos que no podía haber mejor nombre.</p></div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">1.6</span> Relación y redes de colaboración</h3>
+      <div class="grid g2">
+        <article class="card" style="--c: var(--c-pink)">
+          <h4>Familias</h4>
+          <p>Mantenemos una comunicación constante con las familias y facilitamos su implicación en las actividades del centro, porque su participación es parte de la educación de sus hijas e hijos.</p>
+        </article>
+        <article class="card" style="--c: var(--c-green)">
+          <h4>Ayuntamiento de Churriana de la Vega</h4>
+          <p>Colaboramos con el Ayuntamiento y aprovechamos sus recursos públicos para complementar la educación:</p>
+          <ul>
+            <li><b>Piscina pública:</b> actividades relacionadas con el agua y la actividad física.</li>
+            <li><b>Polideportivo municipal:</b> deporte, movimiento y hábitos saludables.</li>
+            <li><b>Huerto municipal:</b> naturaleza, plantas, medioambiente y alimentación saludable.</li>
+            <li><b>Biblioteca municipal:</b> visitas y actividades para fomentar el gusto por la lectura.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. VALORES E IDEOLOGÍA -->
+<section class="apartado" id="valores" style="--c: var(--c-pink)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">2</span><h2>Valores e ideología del centro</h2></div>
+
+    <div class="sub">
+      <h3><span class="n">2.1</span> Modelo de organización</h3>
+      <p>Nuestra escuela sigue un modelo de organización participativo, basado en la comunicación, la colaboración y el trabajo en equipo. Su objetivo es garantizar el bienestar del alumnado y ofrecer una educación de calidad adaptada a niñas y niños de 3 a 6 años.</p>
+      <p>El centro cuenta con un equipo formado por la dirección, los educadores infantiles, el personal de apoyo especializado y el personal de limpieza. Cada profesional desempeña una función importante para el buen funcionamiento de la escuela.</p>
+      <p>La metodología se basa en el aprendizaje mediante el juego, los rincones de aprendizaje y las actividades al aire libre, en contacto con la naturaleza, teniendo en cuenta los diferentes ritmos de aprendizaje y favoreciendo la autonomía y la creatividad.</p>
+      <p>Las familias tienen un papel fundamental en la vida del centro: mantienen una comunicación constante con los profesionales y participan en diferentes actividades, en un ambiente cercano, inclusivo y cooperativo en el que toda la comunidad educativa trabaja conjuntamente.</p>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">2.2</span> Fortalezas del centro</h3>
+      <div class="grid g2">
+        <article class="card"><h4>Inclusión e igualdad de oportunidades</h4><p>Educación accesible a todas las familias y atención especializada al alumnado que lo necesita.</p></article>
+        <article class="card"><h4>Instalaciones, ratios y equipo</h4><p>Instalaciones amplias, accesibles y seguras, ratios reducidos y un equipo educativo bien formado que favorece la atención individualizada.</p></article>
+        <article class="card"><h4>Metodología activa</h4><p>Aprendizaje basado en el juego, los rincones de aprendizaje y las actividades al aire libre, que fomentan la autonomía y la creatividad.</p></article>
+        <article class="card"><h4>Familias y Ayuntamiento</h4><p>Relación cercana con las familias y colaboración con el Ayuntamiento, que permite aprovechar la biblioteca, el huerto y las instalaciones deportivas.</p></article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">2.3</span> Valores que se trabajan en el centro</h3>
+      <p>El principal objetivo de Los Pollitos es garantizar una educación de calidad. Estos valores se integran en el día a día de forma transversal, mediante actividades específicas y proyectos internos.</p>
+      <div class="grid g3">
+        <article class="card" style="--c: var(--c-blue)"><h4>Respeto</h4><p>Reconocer los derechos y las diferencias de todo el alumnado, cuidando el entorno y la convivencia grupal.</p></article>
+        <article class="card" style="--c: var(--c-pink)"><h4>Empatía</h4><p>Un ambiente donde expresarse libremente, comprender y compartir situaciones entre compañeros y aprender a resolver conflictos de forma práctica.</p></article>
+        <article class="card" style="--c: var(--c-green)"><h4>Tolerancia e igualdad</h4><p>Rechazar los prejuicios y los estereotipos, poniendo el foco en la diversidad cultural.</p></article>
+        <article class="card" style="--c: var(--c-orange)"><h4>Solidaridad y compañerismo</h4><p>Lo primordial es apoyar a los demás, con una metodología de trabajo grupal.</p></article>
+        <article class="card" style="--c: var(--c-purple)"><h4>Esfuerzo y perseverancia</h4><p>Cultivar la constancia.</p></article>
+        <article class="card" style="--c: var(--c-red)"><h4>Honestidad y sinceridad</h4><p>Poner siempre la verdad por delante y fomentar la confianza en el aula.</p></article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">2.4</span> Principios de la institución</h3>
+      <p>Basamos nuestras prácticas en estos principios:</p>
+      <div class="grid g2">
+        <article class="card" style="--c: var(--c-blue)"><h4>Enfoque globalizador</h4><p>Conecta el aprendizaje con la experiencia.</p></article>
+        <article class="card" style="--c: var(--c-pink)"><h4>Aprendizaje significativo</h4><p>Busca que el alumnado comprenda y dé sentido a lo que aprende cada día.</p></article>
+        <article class="card" style="--c: var(--c-green)"><h4>El juego y la actividad</h4><p>Son el motor del aprendizaje en estas edades.</p></article>
+        <article class="card" style="--c: var(--c-orange)"><h4>Individualización y atención a la diversidad</h4><p>Cada niña y cada niño tiene su ritmo y sus necesidades.</p></article>
+        <article class="card" style="--c: var(--c-purple)"><h4>Desarrollo integral</h4><p>La acción educativa atiende a todas las dimensiones del desarrollo.</p></article>
+        <article class="card" style="--c: var(--c-red)"><h4>Ambiente afectivo y seguro</h4><p>Genera autonomía personal.</p></article>
+        <article class="card" style="--c: var(--c-blue)"><h4>Colaboración con las familias</h4><p>Con una comunicación continua.</p></article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">2.5</span> Planes y programas, y por qué</h3>
+      <p>Nuestros proyectos fomentan el deporte, los hábitos saludables y la lectura entre los más pequeños. Se realizan de forma ocasional.</p>
+      <div class="grid g3">
+        <article class="card" style="--c: var(--c-blue)"><h4>Deporte y salud</h4><p>Actividades en la piscina pública y en el polideportivo, aportados por el Ayuntamiento, para trabajar el movimiento y la actividad física y fomentar la salud.</p></article>
+        <article class="card" style="--c: var(--c-green)"><h4>Huerto municipal</h4><p>Aprenden cómo se planta y se cuida el medioambiente, por qué es tan importante comer de forma saludable y natural, y los diferentes tipos de vegetales y todo lo que nos puede dar la tierra.</p></article>
+        <article class="card" style="--c: var(--c-pink)"><h4>Lectura en la biblioteca</h4><p>Jornadas en la biblioteca para que estén en contacto con la lectura desde edades tempranas.</p></article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="n">2.6</span> Metodologías más usadas</h3>
+      <div class="grid g2">
+        <article class="card" style="--c: var(--c-blue)"><h4>Aprendizaje cooperativo</h4><p>Basado en el trabajo en equipo.</p></article>
+        <article class="card" style="--c: var(--c-pink)"><h4>Educación en valores</h4><p>Creemos que es muy importante conocer valores como la empatía y el respeto, y ponerlos en práctica con los demás.</p></article>
+        <article class="card" style="--c: var(--c-green)"><h4>Metodología participativa</h4><p>Contamos con la familia para que sea partícipe de la enseñanza y la educación de sus hijas e hijos.</p></article>
+        <article class="card" style="--c: var(--c-orange)"><h4>Atención a la diversidad</h4><p>Atendemos las necesidades de las niñas y los niños que lo requieran.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LEGISLACIÓN -->
+<section class="apartado" id="legislacion" style="--c: var(--c-green)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">3</span><h2>Legislación vigente</h2></div>
+    <p style="margin-bottom:24px">Marco legislativo por el que se rige el centro.</p>
+    <div class="normas">
+      <article class="norma">
+        <span class="tipo">Orden · 30 de mayo de 2023</span>
+        <h4>Currículo de Educación Infantil en Andalucía</h4>
+        <p class="boletin">BOJA 02-06-2023</p>
+        <p class="desc">Desarrolla el currículo de la etapa de Educación Infantil en Andalucía, regula determinados aspectos de la atención a la diversidad y a las diferencias individuales, establece la ordenación de la evaluación del proceso de aprendizaje del alumnado y determina los procesos de tránsito entre ciclos y con Educación Primaria.</p>
+        <p class="porque">Garantiza el aprendizaje de todo nuestro alumnado.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Decreto 100/2023 · 9 de mayo</span>
+        <h4>Ordenación y currículo de Educación Infantil en Andalucía</h4>
+        <p class="boletin">BOJA 15-05-2023</p>
+        <p class="desc">Establece la ordenación y el currículo de la etapa de Educación Infantil en la Comunidad Autónoma de Andalucía.</p>
+        <p class="porque">Es el decreto que rige la normativa de la etapa infantil en Andalucía.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Real Decreto 95/2022 · 1 de febrero</span>
+        <h4>Ordenación y enseñanzas mínimas de Educación Infantil</h4>
+        <p class="boletin">BOE 02-02-2022</p>
+        <p class="desc">Establece la ordenación y las enseñanzas mínimas de la Educación Infantil.</p>
+        <p class="porque">Importante para la enseñanza en Educación Infantil, en sus dos ciclos.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Instrucción 11/2018 · 3 de septiembre</span>
+        <h4>Horario flexible en el segundo ciclo de Educación Infantil</h4>
+        <p class="boletin">Dirección General de Ordenación Educativa</p>
+        <p class="desc">Sobre el establecimiento y la aplicación del horario flexible en el segundo ciclo de Educación Infantil al principio del curso escolar.</p>
+        <p class="porque">Importante para redactar el horario de nuestro centro de segundo ciclo.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Decreto 85/2016 · 26 de abril</span>
+        <h4>Atención Infantil Temprana en Andalucía</h4>
+        <p class="boletin">BOJA 29-04-2016</p>
+        <p class="desc">Regula la intervención integral de la Atención Infantil Temprana en Andalucía.</p>
+        <p class="porque">Garantiza la detección temprana de posibles necesidades en la infancia y una educación integral.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Protocolo · 30 de marzo de 2015</span>
+        <h4>Coordinación para el desarrollo de la atención temprana</h4>
+        <p class="boletin">Consejerías de Igualdad, Salud y Políticas Sociales y de Educación, Cultura y Deporte</p>
+        <p class="desc">Coordina a las consejerías implicadas para el desarrollo de la atención temprana.</p>
+        <p class="porque">Muy importante, porque incluye todos los derechos del alumnado.</p>
+      </article>
+      <article class="norma">
+        <span class="tipo">Orden · 25 de noviembre de 2009</span>
+        <h4>Subvenciones para construcción y equipamiento de escuelas infantiles</h4>
+        <p class="boletin">BOJA 03-12-2009</p>
+        <p class="desc">Establece las bases reguladoras para la concesión de subvenciones para la construcción y el equipamiento de escuelas infantiles cuya titularidad corresponda a Entidades Locales de Andalucía, y efectúa su convocatoria para 2009.</p>
+        <p class="porque">Nos asegura la normativa que rige la creación de un centro: el equipamiento y los espacios que debe incluir.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DOCUMENTACIÓN -->
+<section class="apartado" id="documentacion" style="--c: var(--c-orange)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">4</span><h2>Documentación de centro</h2></div>
+    <div class="pending"><span class="tag">En elaboración</span><p>Aquí irá la documentación oficial del centro y para qué sirve cada documento.</p></div>
+  </div>
+</section>
+
+<!-- 5. GESTIÓN -->
+<section class="apartado" id="gestion" style="--c: var(--c-purple)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">5</span><h2>Gestión de centro</h2></div>
+    <div class="pending"><span class="tag">En elaboración</span><p>Aquí irán los órganos de gobierno y de coordinación, con su organigrama.</p></div>
+  </div>
+</section>
+
+<!-- 6. CARTA DE SERVICIOS -->
+<section class="apartado" id="servicios" style="--c: var(--c-red)">
+  <div class="wrap">
+    <div class="apartado-head"><span class="num">6</span><h2>Carta de servicios</h2></div>
+    <div class="grid g2" style="margin-top:0">
+      <article class="card" style="--c: var(--c-orange)">
+        <p class="horario">Desde las 7:30</p>
+        <h4>Aula matinal</h4>
+        <p>Espacio en el que recibimos al alumnado antes del comienzo del horario escolar, para las familias que necesiten este apoyo. Durante este tiempo se pueden realizar diversas funciones: desayunos, zona de descanso, y actividades de refuerzo y lúdicas.</p>
+      </article>
+      <article class="card" style="--c: var(--c-green)">
+        <p class="horario">14:00 – 16:00</p>
+        <h4>Comedor escolar</h4>
+        <p>Servicio de comidas para todo tipo de público, teniendo en cuenta las distintas alergias, intolerancias, religiones y creencias. Comienza al finalizar la jornada lectiva.</p>
+      </article>
+    </div>
+    <div class="sub" style="margin-top:32px">
+      <h3>Actividades extraescolares</h3>
+      <p>Ofrecemos distintas actividades fuera del horario lectivo para fomentar el tiempo de ocio y de refuerzo entre nuestro alumnado.</p>
+      <div class="chips">
+        <div class="chip"><b>Inglés</b><span>Horario en elaboración</span></div>
+        <div class="chip"><b>Multideporte</b><span>Horario en elaboración</span></div>
+        <div class="chip"><b>Música</b><span>Horario en elaboración</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="favicon.png" alt="" width="64" height="64">
+    <p>Los Pollitos es un centro educativo ficticio, creado como trabajo de grupo para la asignatura Organización de Centro y Aula en Educación Infantil (UGR, curso 2026/27).</p>
+  </div>
+</footer>
+
+<script>
+
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Barra de progreso de lectura
+    var bar = document.querySelector('.progress');
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.style.setProperty('--p', max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (!('IntersectionObserver' in window)) return;
+
+    // Marca en el menú el apartado que se está leyendo
+    var links = document.querySelectorAll('.menu a');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('on'); a.removeAttribute('aria-current'); });
+          map[e.target.id].classList.add('on');
+          map[e.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section.apartado').forEach(function (s) { spy.observe(s); });
+
+    if (reduce) return;
+
+    // Contador de las estadísticas
+    function countUp(b) {
+      var to = +b.dataset.to, suf = b.dataset.suf || '', t0 = null, dur = 1400;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        b.textContent = Math.round(to * e).toLocaleString('es-ES') + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Aparición al hacer scroll: solo lo que queda fuera de pantalla al cargar
+    var vh = window.innerHeight;
+    var items = document.querySelectorAll('.apartado-head, .sub > h3, .sub > h4, .card, .stat, .norma, .chip, .pending, .quote, .year');
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        reveal.unobserve(el);
+        el.classList.add('in');
+        var b = el.matches('.stat') ? el.querySelector('b[data-to]') : null;
+        if (b) countUp(b);
+        setTimeout(function () {
+          el.classList.remove('rv', 'in');
+          el.style.removeProperty('--d');
+        }, 1500);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh) return;
+      var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', (idx % 4) * 90 + 'ms');
+      var b = el.matches('.stat') ? el.querySelector('b[data-to]') : null;
+      if (b) b.textContent = '0' + (b.dataset.suf || '');
+      el.classList.add('rv');
+      reveal.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
